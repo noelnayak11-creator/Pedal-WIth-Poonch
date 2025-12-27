@@ -1,11 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Pedal With Poonch</title>
-</head>
-<body>
-  <h1>Pedal With Poonch</h1>
-  <p>Website under development.</p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pedal With Poonch offers curated cycling tours and adventure travel experiences in the Himalayan foothills and beyond."
+    />
+    <meta
+      name="keywords"
+      content="cycling tours, adventure travel, Poonch, guided bike trips, Himalayan cycling"
+    />
+    <meta name="author" content="Pedal With Poonch" />
+    <meta property="og:title" content="Pedal With Poonch" />
+    <meta
+      property="og:description"
+      content="Ride with local guides on unforgettable cycling adventures across Poonch and the Himalayas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pedalwithpoonch.com" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Pedal With Poonch | Cycling Tours & Adventure Travel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark">🚲</span>
+          <div>
+            <p class="brand-name">Pedal With Poonch</p>
+            <p class="brand-tagline">Cycling tours & adventure travel</p>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#tours">Tours</a>
+          <a href="#experience">Experience</a>
+          <a href="#testimonials">Stories</a>
+          <a href="#faq">FAQ</a>
+          <a class="button button--ghost" href="#contact">Plan a trip</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Himalayan foothills • Local guides • Small groups</p>
+            <h1>Ride deeper into Poonch with a tour built for adventure.</h1>
+            <p class="hero-lede">
+              Discover hidden valleys, alpine villages, and unforgettable climbs with
+              a local crew that knows every switchback. Curated itineraries, flexible
+              departures, and premium support.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#tours">Explore tours</a>
+              <a class="button button--outline" href="#contact">Request a custom trip</a>
+            </div>
+            <dl class="hero-stats">
+              <div>
+                <dt>Season</dt>
+                <dd>Mar – Nov</dd>
+              </div>
+              <div>
+                <dt>Group size</dt>
+                <dd>4–12 riders</dd>
+              </div>
+              <div>
+                <dt>Support</dt>
+                <dd>Guides + gear van</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="hero-card" aria-label="Preview of a cycling tour">
+            <p class="hero-card__label">Signature Tour</p>
+            <h2>Valleys of Poonch Loop</h2>
+            <p>
+              Five days of switchbacks, chai stops, and ridge-line descents through
+              alpine meadows.
+            </p>
+            <ul>
+              <li>5 days / 4 nights</li>
+              <li>Moderate difficulty</li>
+              <li>From ₹42,000 per rider</li>
+            </ul>
+            <a class="button button--ghost" href="#tours">View all tours</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="tours" class="section">
+        <div class="container">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow">Tours & itineraries</p>
+              <h2>Choose a ride that matches your pace.</h2>
+              <p>
+                Every tour is editable through the CMS so the team can update
+                pricing, difficulty, and dates without touching code.
+              </p>
+            </div>
+            <a class="button button--outline" href="#contact">Build a custom tour</a>
+          </header>
+          <div class="tour-grid" id="tour-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="experience" class="section section--muted">
+        <div class="container experience-grid">
+          <article>
+            <p class="eyebrow">Why ride with us</p>
+            <h2>Adventure travel with local insight.</h2>
+            <p>
+              Pedal With Poonch is rooted in the region. Our guides are riders,
+              storytellers, and logistics wizards who handle the details so you can
+              stay present on the road.
+            </p>
+            <ul class="checklist">
+              <li>Handpicked boutique stays and homestays</li>
+              <li>High-quality bikes, helmets, and support vehicles</li>
+              <li>Farm-to-table meals and cultural immersion</li>
+              <li>Flex days for hikes, hot springs, or rest</li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <h3>Signature inclusions</h3>
+            <div class="experience-items">
+              <div>
+                <h4>Ride planning</h4>
+                <p>Route maps, GPX files, and daily briefings tailored to skill levels.</p>
+              </div>
+              <div>
+                <h4>Safety-first</h4>
+                <p>Certified guides, vehicle support, and altitude-aware itineraries.</p>
+              </div>
+              <div>
+                <h4>Local access</h4>
+                <p>Village visits, artisan workshops, and cultural hosts on every tour.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section">
+        <div class="container">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow">Guest stories</p>
+              <h2>Riders who came for the climbs and stayed for the community.</h2>
+            </div>
+          </header>
+          <div class="testimonial-grid" id="testimonial-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="section section--muted">
+        <div class="container faq">
+          <div>
+            <p class="eyebrow">Travel details</p>
+            <h2>Planning your cycling adventure.</h2>
+            <p>
+              We keep things flexible. If you have questions about gear, arrival
+              cities, or training plans, our team can help.
+            </p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>What fitness level do I need?</summary>
+              <p>
+                Tours range from mellow valley rides to high-altitude climbs. Each
+                itinerary includes daily distances and elevation so you can choose
+                the right fit.
+              </p>
+            </details>
+            <details>
+              <summary>Can I rent a bike?</summary>
+              <p>
+                Yes. We provide premium hardtail and road bikes with fitting and
+                maintenance included. You can also bring your own bike.
+              </p>
+            </details>
+            <details>
+              <summary>How do I customize a trip?</summary>
+              <p>
+                Use the request form below and our trip designers will build a plan
+                within 48 hours.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container contact">
+          <div>
+            <p class="eyebrow">Ready to ride?</p>
+            <h2>Start planning your cycling tour.</h2>
+            <p>
+              Share your dates, group size, and preferred difficulty. We'll reply
+              with curated options and pricing.
+            </p>
+          </div>
+          <form class="contact-form" name="contact" method="post" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact" />
+            <label>
+              Full name
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Email address
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Desired tour
+              <select name="tour">
+                <option value="">Select a tour</option>
+                <option value="valleys">Valleys of Poonch Loop</option>
+                <option value="lake">High Lake Expedition</option>
+                <option value="heritage">Heritage Gravel Escape</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" rows="4" placeholder="Share your goals or questions"></textarea>
+            </label>
+            <button class="button" type="submit">Send request</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="brand-name">Pedal With Poonch</p>
+          <p>Guided cycling tours and adventure travel in the Himalayas.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Email: hello@pedalwithpoonch.com</p>
+          <p>WhatsApp: +91 90000 12345</p>
+        </div>
+        <div>
+          <h3>Base camp</h3>
+          <p>Poonch Valley, Jammu & Kashmir</p>
+        </div>
+      </div>
+      <p class="footer-meta">© 2024 Pedal With Poonch. All rights reserved.</p>
+    </footer>
+
+    <!--
+      CMS integration note:
+      Netlify CMS is the simplest git-based CMS for a static site. It stores content
+      in JSON so non-technical users can update tours and testimonials without a
+      build step. Tradeoff: edits are committed to the Git repo and require Netlify
+      Identity for authentication, so it is not as real-time or flexible as a
+      headless API like Sanity.
+    -->
+    <script src="scripts.js" defer></script>
+  </body>
 </html>

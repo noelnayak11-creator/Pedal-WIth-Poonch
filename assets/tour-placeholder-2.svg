@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#dbeafe" />
+  <path d="M0 380 C 160 280, 320 420, 480 320 C 640 220, 760 320, 800 300 V 500 H 0 Z" fill="#60a5fa" />
+  <circle cx="140" cy="140" r="50" fill="#93c5fd" />
+  <text x="60" y="120" font-family="Inter, sans-serif" font-size="36" fill="#1e3a8a">High Lake</text>
+</svg>
