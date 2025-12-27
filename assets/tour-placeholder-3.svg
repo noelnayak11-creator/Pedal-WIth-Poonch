@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#ecfccb" />
+  <path d="M0 360 C 140 320, 280 420, 420 360 C 560 300, 700 420, 800 360 V 500 H 0 Z" fill="#84cc16" />
+  <circle cx="650" cy="140" r="55" fill="#bef264" />
+  <text x="60" y="120" font-family="Inter, sans-serif" font-size="36" fill="#365314">Gravel Escape</text>
+</svg>

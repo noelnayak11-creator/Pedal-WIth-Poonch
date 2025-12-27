@@ -1,0 +1,31 @@
+{
+  "tours": [
+    {
+      "title": "Valleys of Poonch Loop",
+      "price": "₹42,000",
+      "duration": "5 days",
+      "difficulty": "Moderate",
+      "image": "assets/tour-placeholder-1.svg",
+      "description": "A scenic loop through pine forests, orchards, and village stays.",
+      "highlights": ["Chai stops", "Ridge descents", "Homestays"]
+    },
+    {
+      "title": "High Lake Expedition",
+      "price": "₹58,000",
+      "duration": "7 days",
+      "difficulty": "Challenging",
+      "image": "assets/tour-placeholder-2.svg",
+      "description": "A high-altitude adventure to alpine lakes with full support.",
+      "highlights": ["Support van", "Camping", "Summit rides"]
+    },
+    {
+      "title": "Heritage Gravel Escape",
+      "price": "₹35,000",
+      "duration": "4 days",
+      "difficulty": "Easy",
+      "image": "assets/tour-placeholder-3.svg",
+      "description": "Relaxed gravel rides with culture, cuisine, and market visits.",
+      "highlights": ["Local markets", "Gravel paths", "Food tastings"]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "testimonials": [
+    {
+      "name": "Rhea Kapoor",
+      "location": "Delhi, India",
+      "quote": "Every day felt intentional. The guides knew every climb and the meals were unreal."
+    },
+    {
+      "name": "Samir Patel",
+      "location": "Mumbai, India",
+      "quote": "The team handled everything. We just focused on riding and soaking in the views."
+    },
+    {
+      "name": "Lena Weber",
+      "location": "Berlin, Germany",
+      "quote": "A perfect blend of adventure and comfort. Poonch is stunning."
+    }
+  ]
+}
