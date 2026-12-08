@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reliquary — Card vessels in cold steel</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/*
+  Tri-fold, A4 landscape, 3 x 99mm panels per side.
+  Rules taken from life-itself/pdf-report-publishing docs/report-design-principles.md:
+  - furniture: every panel carries the same mono colophon, same place, reversed on dark panels
+  - committed asymmetry: wide margins are worked (rails, labels) or left obviously empty
+  - one voice change used systematically: outlined numerals + italic serif standfirst
+  - figures are composed objects: hairline, number, caption, in mono
+  - colour has jobs: ink, paper, steel grey. Nothing else.
+  - three families, one job each: serif display, grotesque text, mono apparatus
+  - sans at short measure, ragged right
+  - openers: 3x+ scale change and a second event on the page
+*/
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --ink:#0d0d0c;
+  --paper:#e9e7e2;
+  --steel:#8b8a86;
+  --hair:rgba(13,13,12,.55);
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Archivo', 'Inter', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#9c9b98}
+body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.sheet{width:297mm;height:210mm;display:grid;grid-template-columns:repeat(3,99mm);position:relative;overflow:hidden;background:var(--paper);margin:14mm auto;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+@media print{html{background:none}.sheet{margin:0;box-shadow:none;break-after:page}}
+
+/* grain, on everything */
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+/* fold marks */
+.sheet::before{content:"";position:absolute;inset:0;z-index:49;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(99mm - .5px),rgba(0,0,0,.14) 99mm,transparent calc(99mm + .5px),transparent calc(198mm - .5px),rgba(0,0,0,.14) 198mm,transparent calc(198mm + .5px));}
+
+.panel{position:relative;height:210mm;overflow:hidden;padding:11mm 9mm 0 9mm}
+.dark{background:var(--ink);color:var(--paper)}
+
+/* ---------- furniture ---------- */
+.folio{position:absolute;left:9mm;right:9mm;bottom:7mm;display:flex;justify-content:space-between;align-items:flex-end;
+  font:400 5.6pt/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel);z-index:20}
+.folio b{font-weight:600;color:var(--ink)}
+.dark .folio b{color:var(--paper)}
+.folio .n{font:300 15pt/1 var(--serif);letter-spacing:0;color:var(--steel)}
+.rail{font:400 5.6pt/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+
+/* ---------- type ---------- */
+.kicker{font:400 6pt/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.display{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:.86}
+.italic{font-style:italic}
+.body{font:350 7.6pt/1.5 var(--sans);font-stretch:96%;max-width:62mm}
+.body p+p{margin-top:2.4mm}
+.outline{color:transparent;-webkit-text-stroke:.35pt currentColor}
+.outline-ink{color:transparent;-webkit-text-stroke:.4pt var(--ink)}
+.outline-paper{color:transparent;-webkit-text-stroke:.4pt var(--paper)}
+hr.h{border:0;border-top:.4pt solid var(--hair);margin:0}
+.dark hr.h{border-top-color:rgba(233,231,226,.35)}
+
+figure .cap{display:flex;justify-content:space-between;gap:4mm;margin-top:1.6mm;font:400 5.4pt/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+figure .cap b{color:inherit;font-weight:600}
+img{display:block}
+
+/* =====================  OUTSIDE  ===================== */
+
+/* panel 1: inside flap — Rosette feature */
+.p-flap{padding-top:0}
+.p-flap .shot{position:absolute;left:0;right:0;top:0;height:118mm;overflow:hidden;background:#111}
+.p-flap .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:contrast(1.08)}
+.p-flap .tag{position:absolute;top:9mm;left:9mm;z-index:3;color:var(--paper);background:var(--ink);padding:1.6mm 2.2mm}
+.p-flap .num{position:absolute;right:7mm;bottom:15mm;z-index:3;font:300 88pt/.8 var(--serif)}
+.p-flap .fig{position:absolute;left:9mm;right:9mm;top:120mm}
+.p-flap .copy{position:absolute;left:9mm;right:9mm;top:131mm}
+.p-flap h3{font-size:26pt;margin-bottom:4mm}
+.p-flap .body{max-width:70mm}
+
+/* panel 2: back — quiet colophon panel */
+.p-back{display:flex;flex-direction:column}
+.p-back .block{position:absolute;top:0;left:30mm;height:36mm;width:60mm;background:var(--ink)}
+.p-back .block2{position:absolute;top:24mm;left:9mm;width:44mm;height:12mm;background:#b9b7b2}
+.p-back .block2 span{position:absolute;left:4mm;top:50%;transform:translateY(-50%);font:600 6.6pt/1 var(--sans);font-stretch:70%;letter-spacing:.12em;text-transform:uppercase}
+.p-back .contact{margin-top:42mm}
+.p-back dl{display:grid;grid-template-columns:20mm 1fr;row-gap:2.6mm;font:400 6.6pt/1.35 var(--mono)}
+.p-back dt{color:var(--steel);text-transform:uppercase;letter-spacing:.1em;font-size:5.6pt;padding-top:.4mm}
+.p-back .care{margin-top:13mm}
+.p-back .care ol{list-style:none;counter-reset:c;margin-top:3mm}
+.p-back .care li{counter-increment:c;display:grid;grid-template-columns:7mm 1fr;font:350 7pt/1.45 var(--sans);padding:2mm 0;border-top:.4pt solid var(--hair)}
+.p-back .care li::before{content:counter(c,decimal-leading-zero);font:400 5.6pt/1.9 var(--mono);color:var(--steel)}
+.p-back .mark{position:absolute;bottom:22mm;left:9mm;right:9mm;display:flex;align-items:flex-end;justify-content:space-between}
+.p-back .mark .word{font:500 16pt/1 var(--serif);letter-spacing:.32em}
+.bars{display:flex;gap:.5mm;height:9mm;align-items:stretch}
+.bars i{display:block;background:var(--ink)}
+
+/* panel 3: cover */
+.p-cover{padding:0}
+.p-cover .disc{position:absolute;width:132mm;height:132mm;border-radius:50%;background:var(--paper);left:-2mm;top:34mm}
+.p-cover .disc::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--ink)}
+.p-cover .grooves{position:absolute;width:132mm;height:132mm;border-radius:50%;left:-2mm;top:34mm;
+  background:repeating-radial-gradient(circle,rgba(0,0,0,0) 0 1.3mm,rgba(0,0,0,.07) 1.3mm 1.45mm)}
+.p-cover .case{position:absolute;left:23mm;top:50mm;width:60mm;z-index:4;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55)) contrast(1.06);transform:rotate(-7deg)}
+.p-cover .title{position:absolute;left:7mm;right:4mm;top:12mm;z-index:6;color:var(--paper);mix-blend-mode:difference;font-size:47pt;line-height:.8}
+.p-cover .title .r2{display:block;padding-left:15mm;font-style:italic}
+.p-cover .sub{position:absolute;left:9mm;bottom:22mm;z-index:6;color:var(--paper)}
+.p-cover .sub .s1{font:300 15pt/1.05 var(--serif);font-style:italic;max-width:58mm}
+.p-cover .vol{position:absolute;right:7mm;top:14mm;bottom:22mm;z-index:6;writing-mode:vertical-rl;text-align:right;color:var(--steel)}
+.p-cover .folio b{color:var(--paper)}
+
+/* =====================  INSIDE  ===================== */
+
+/* panel 4: opener + specs */
+.p-open .kicker{margin-bottom:12mm}
+.p-open h1{font-size:44pt;margin-left:-1mm}
+.p-open h1 em{font-style:italic;display:block;padding-left:12mm}
+.p-open .stand{font:300 12.5pt/1.22 var(--serif);font-style:italic;margin:8mm 0 6mm;max-width:68mm}
+.p-open .specs{position:absolute;left:9mm;right:9mm;bottom:19mm}
+.p-open table{width:100%;border-collapse:collapse;font:400 6.2pt/1.3 var(--mono)}
+.p-open td{padding:1.55mm 0;border-top:.4pt solid var(--hair);vertical-align:top}
+.p-open td:first-child{color:var(--steel);text-transform:uppercase;letter-spacing:.1em;font-size:5.4pt;width:23mm;padding-top:1.8mm}
+.p-open tr:last-child td{border-bottom:.4pt solid var(--hair)}
+
+/* panel 5: image spread */
+.p-image{padding:0}
+.p-image > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;filter:contrast(1.12) brightness(.92)}
+.p-image .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,12,.55) 0%,rgba(13,13,12,0) 30%,rgba(13,13,12,0) 62%,rgba(13,13,12,.85) 100%)}
+.p-image .vert{position:absolute;right:5mm;top:10mm;writing-mode:vertical-rl;transform:rotate(180deg);font:800 40pt/0.86 var(--sans);font-stretch:62%;letter-spacing:.01em;text-transform:uppercase;color:var(--paper);z-index:3}
+.p-image .vert span{display:block}
+.p-image .quote{position:absolute;left:9mm;right:12mm;bottom:22mm;z-index:3;color:var(--paper)}
+.p-image .quote p{font:300 17pt/1.06 var(--serif);font-style:italic}
+.p-image .quote .rail{margin-top:3mm;color:#bdbbb6}
+.p-image .tag{position:absolute;left:9mm;top:11mm;z-index:3;color:var(--paper)}
+
+/* panel 6: the collection */
+.p-coll h2{font-size:34pt;margin:9mm 0 6mm}
+.p-coll h2 em{font-style:italic}
+.item{display:grid;grid-template-columns:11mm 17mm 1fr;column-gap:3mm;padding:3.4mm 0;border-top:.4pt solid var(--hair);align-items:start}
+.item:last-of-type{border-bottom:.4pt solid var(--hair)}
+.item .no{font:300 22pt/.85 var(--serif)}
+.item .th{width:17mm;height:21mm;overflow:hidden;background:#222}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item h4{font:500 13pt/1 var(--serif);letter-spacing:.01em}
+.item h4 i{font-weight:300}
+.item .d{font:350 6.6pt/1.42 var(--sans);margin-top:1.2mm;max-width:44mm}
+.item .meta{display:flex;align-items:center;gap:2.5mm;margin-top:2mm}
+.pill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:4mm;padding:1mm 3mm .9mm;font:500 8pt/1 var(--serif);font-style:italic;letter-spacing:.02em}
+.item .fin{font:400 5.4pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.p-coll .note{margin-top:4mm;font:400 5.6pt/1.5 var(--mono);letter-spacing:.04em;color:var(--steel);max-width:70mm}
+</style>
+</head>
+<body>
+
+<!-- ======================= OUTSIDE ======================= -->
+<section class="sheet" aria-label="Outside">
+
+  <!-- 1 · inside flap -->
+  <article class="panel p-flap">
+    <div class="shot"><img src="img/rosette-detail.jpg" alt="Rosette case, pressed floral engraving around a mirror-polished oval"></div>
+    <div class="tag kicker">Feature · No. 04</div>
+    <div class="num outline-ink">IV</div>
+    <figure class="fig"><hr class="h"><div class="cap"><span><b>Fig. 02</b> — Rosette, oval reserve</span><span>Polished</span></div></figure>
+    <div class="copy">
+      <div class="kicker" style="color:var(--steel);margin-bottom:3mm">The Rosette</div>
+      <h3 class="display">Engraving you read <span class="italic">with a thumb.</span></h3>
+      <div class="body">
+        <p>Scrollwork pressed half a millimetre deep, framing a mirror-polished oval left blank on purpose. Have it engraved with initials, or leave it to fog and clear in your hand.</p>
+      </div>
+    </div>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Feature, Rosette</span><span class="n">02</span></footer>
+  </article>
+
+  <!-- 2 · back -->
+  <article class="panel p-back">
+    <div class="block"></div>
+    <div class="block2"><span>Contact &amp; studio</span></div>
+    <div class="contact">
+      <dl>
+        <dt>Studio</dt><dd>Reliquary Metalworks</dd>
+        <dt>Instagram</dt><dd>@reliquary.studio</dd>
+        <dt>Email</dt><dd>hello@reliquary.studio</dd>
+        <dt>Orders</dt><dd>DM, or order on site.<br>Ships in 3–5 days.</dd>
+      </dl>
+    </div>
+    <div class="care">
+      <div class="kicker">Care</div>
+      <ol>
+        <li>Wipe with a dry microfibre. Brushed finishes: wipe along the grain, never across it.</li>
+        <li>Keep it out of the same pocket as keys. Steel scratches steel.</li>
+        <li>Ornaments are oxidised on purpose. Don't polish them bright.</li>
+      </ol>
+    </div>
+    <div class="mark">
+      <span class="word">RELIQUARY</span>
+      <span class="bars" aria-hidden="true">
+        <i style="width:.4mm"></i><i style="width:1.2mm"></i><i style="width:.4mm"></i><i style="width:.8mm"></i><i style="width:.3mm"></i><i style="width:1.4mm"></i><i style="width:.4mm"></i><i style="width:.6mm"></i><i style="width:.3mm"></i><i style="width:1mm"></i><i style="width:.4mm"></i>
+      </span>
+    </div>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Contact</span><span class="n">06</span></footer>
+  </article>
+
+  <!-- 3 · cover -->
+  <article class="panel p-cover dark">
+    <div class="disc"></div>
+    <div class="grooves"></div>
+    <img class="case" src="img/nocturne-tight.jpg" alt="Nocturne card case, gunmetal with black ornaments">
+    <h1 class="title display">Reli<span class="r2">quary</span></h1>
+    <div class="vol rail">Vol. I — Card vessels in cold steel — 2026</div>
+    <div class="sub">
+      <p class="s1">Four card cases in brushed, matte and engraved steel.</p>
+    </div>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Collection I</span><span class="n">01</span></footer>
+  </article>
+</section>
+
+<!-- ======================= INSIDE ======================= -->
+<section class="sheet" aria-label="Inside">
+
+  <!-- 4 · opener -->
+  <article class="panel p-open">
+    <div class="kicker" style="color:var(--steel)">Collection I &nbsp;/&nbsp; 2026</div>
+    <h1 class="display">Carry less.<em>Carry it in steel.</em></h1>
+    <p class="stand">A card case is the one object you open a dozen times a day. It should close with a click you can hear.</p>
+    <div class="body">
+      <p>Every Reliquary case is a single folded stainless shell with a spring latch on the long edge. Press it and the lid lifts. Cards stay flat, edges stay sharp, and nothing in your pocket bends them.</p>
+      <p>The ornaments are cast separately, oxidised dark, and set by hand.</p>
+    </div>
+    <div class="specs">
+      <div class="kicker" style="margin-bottom:2.4mm">Specification</div>
+      <table>
+        <tr><td>Shell</td><td>Stainless steel, folded and seamed</td></tr>
+        <tr><td>Size</td><td>96 × 63 × 11 mm</td></tr>
+        <tr><td>Holds</td><td>6–10 cards, or folded notes</td></tr>
+        <tr><td>Closure</td><td>Side push-latch, spring lid</td></tr>
+        <tr><td>Weight</td><td>About 70 g</td></tr>
+      </table>
+    </div>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Introduction</span><span class="n">03</span></footer>
+  </article>
+
+  <!-- 5 · image -->
+  <article class="panel p-image dark">
+    <img src="img/vigil-hand.jpg" alt="Vigil card case held in an open palm">
+    <div class="veil"></div>
+    <div class="tag kicker">Fig. 01 — Vigil, in hand</div>
+    <div class="vert"><span>Cold</span><span class="outline-paper">Steel</span></div>
+    <div class="quote">
+      <p>Weight you notice. Size you don't.</p>
+      <div class="rail">Vigil · Brushed steel · Oxidised ornaments</div>
+    </div>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Fig. 01</span><span class="n">04</span></footer>
+  </article>
+
+  <!-- 6 · collection -->
+  <article class="panel p-coll">
+    <div class="kicker" style="color:var(--steel)">The collection</div>
+    <h2 class="display">Four <em>vessels</em></h2>
+
+    <div class="item">
+      <div class="no outline-ink">01</div>
+      <div class="th"><img src="img/vigil-detail.jpg" alt=""></div>
+      <div>
+        <h4>Vigil</h4>
+        <p class="d">Brushed silver steel, a central medallion and two corner crosses in dark oxidised metal.</p>
+        <div class="meta"><span class="pill">₹ 1,490</span><span class="fin">Brushed</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no outline-ink">02</div>
+      <div class="th"><img src="img/nocturne-tight.jpg" alt=""></div>
+      <div>
+        <h4>Nocturne</h4>
+        <p class="d">Gunmetal brushed shell, blackened hardware. The quietest of the four.</p>
+        <div class="meta"><span class="pill">₹ 1,690</span><span class="fin">Gunmetal</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no outline-ink">03</div>
+      <div class="th"><img src="img/ash-detail.jpg" alt=""></div>
+      <div>
+        <h4>Ash <i>matte</i></h4>
+        <p class="d">Bead-blasted flat grey with no shine at all. Gloss-black ornaments.</p>
+        <div class="meta"><span class="pill">₹ 1,390</span><span class="fin">Matte</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no outline-ink">04</div>
+      <div class="th"><img src="img/rosette-engraved.jpg" alt=""></div>
+      <div>
+        <h4>Rosette</h4>
+        <p class="d">Polished steel, pressed scrollwork edge to edge, blank oval for engraving.</p>
+        <div class="meta"><span class="pill">₹ 1,990</span><span class="fin">Engraved</span></div>
+      </div>
+    </div>
+
+    <p class="note">Initials engraved on any case: ₹ 300. Ask before ordering.</p>
+    <footer class="folio"><span><b>Reliquary</b> / Card vessels<br>Collection</span><span class="n">05</span></footer>
+  </article>
+</section>
+
+</body>
+</html>
